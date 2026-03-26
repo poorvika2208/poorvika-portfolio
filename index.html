@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poorvika C | Professional Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">POORVIKA C.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#credentials">Credentials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content" data-aos="zoom-out" data-aos-duration="1500">
+            <h1>Excellence in Design & Development</h1>
+            <p>Delivering premium digital experiences with precision and strategic vision.</p>
+            <a href="#credentials" class="btn btn-gold">View My Work</a>
+        </div>
+    </header>
+
+    <section id="credentials" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Professional Credentials</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">A curated collection of my technical certifications and milestones.</p>
+            
+            <div class="card-wrapper" data-aos="fade-up" data-aos-delay="200">
+                <div class="luxury-card">
+                    <div class="card-icon">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>Master Certification Portfolio</h3>
+                    <p>Comprehensive documentation of expertise across modern development stacks and system architectures.</p>
+                    <a href="assets/certificates.pdf" target="_blank" class="btn btn-outline">Access Document &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-darker">
+        <div class="container contact-grid">
+            <div class="contact-info" data-aos="fade-right">
+                <h2>Initiate a Conversation.</h2>
+                <p>Available for exclusive projects and full-time collaborations. Send a message to discuss how we can elevate your next endeavor.</p>
+            </div>
+            
+            <div class="form-wrapper" data-aos="fade-left">
+                <form id="contactForm">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-gold w-100">Send Message</button>
+                    <p id="responseMsg" class="response-msg"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Poorvika C. Designed with elegance.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // 1. Initialize AOS Animations
+        AOS.init({
+            duration: 1000, 
+            once: true,    
+            offset: 80,
+            easing: 'ease-out-quad'
+        });
+
+        // 2. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // 3. Handle Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        const responseMsg = document.getElementById('responseMsg');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault(); 
+                
+                submitBtn.innerText = "Sending...";
+                submitBtn.disabled = true;
+
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    message: document.getElementById('message').value
+                };
+
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+
+                    if (response.ok) {
+                        responseMsg.style.color = "#D4AF37"; // Elegant Gold success text
+                        responseMsg.innerText = "✓ Thank you! Your message has been sent successfully.";
+                        contactForm.reset();
+                    } else {
+                        throw new Error("Failed to send message.");
+                    }
+                } catch (err) {
+                    responseMsg.style.color = "#ef4444"; // Red error text
+                    responseMsg.innerText = "✕ Error connecting to the server. Please try again.";
+                } finally {
+                    submitBtn.innerText = "Send Message";
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
